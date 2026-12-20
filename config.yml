@@ -43,7 +43,8 @@ collections:
               - { label: Title in English, name: title_en, widget: string, required: false }
               - { label: ເນື້ອໃນຂ່າວ ພາສາລາວ, name: text_lo, widget: text }
               - { label: News text in English, name: text_en, widget: text, required: false }
-              - { label: ຮູບປະກອບ (ບໍ່ບັງຄັບ), name: image, widget: image, required: false }
+              - { label: ຮູບປະກອບຫຼັກ (ບໍ່ບັງຄັບ), name: image, widget: image, required: false }
+              - { label: ຮູບເພີ່ມເຕີມ (ບໍ່ບັງຄັບ ເພີ່ມໄດ້ຫຼາຍຮູບ), name: images, widget: list, required: false, field: { label: ຮູບ, name: image, widget: image } }
               - { label: ລິ້ງ (ບໍ່ບັງຄັບ ເຊັ່ນ ໂພສ Facebook), name: link, widget: string, required: false }
               - { label: ຂໍ້ຄວາມປຸ່ມລິ້ງ ພາສາລາວ (ເວັ້ນວ່າງ = ເບິ່ງ →), name: link_text_lo, widget: string, required: false }
               - { label: Link button text in English (blank = Open →), name: link_text_en, widget: string, required: false }

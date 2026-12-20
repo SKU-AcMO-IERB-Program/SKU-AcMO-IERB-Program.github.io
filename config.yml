@@ -5,7 +5,7 @@
 # If the GitHub account or repository is renamed, update the "repo" line below.
 backend:
   name: github
-  repo: SKU-AcMO-IERB-Program/sku-international-program
+  repo: SKU-AcMO-IERB-Program/SKU-AcMO-IERB-Program.github.io
   branch: main
 
 # ຮູບຂ່າວຖືກເກັບໃນໂຟລເດີ news-images ແລະ ຖືກຍ່ອໃຫ້ນ້ອຍລົງອັດຕະໂນມັດ

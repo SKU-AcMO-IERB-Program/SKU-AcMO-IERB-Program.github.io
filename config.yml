@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.12.0/schema/sveltia-cms.json
+
+# ໜ້າຂຽນຂ່າວ: https://<ເວັບໄຊ>/admin.html
+# ຖ້າປ່ຽນຊື່ບັນຊີ ຫຼື repository ໃນ GitHub ຕ້ອງແກ້ແຖວ "repo" ລຸ່ມນີ້ໃຫ້ຕົງກັນ.
+# If the GitHub account or repository is renamed, update the "repo" line below.
+backend:
+  name: github
+  repo: SKU-AcMO-IERB-Program/sku-international-program
+  branch: main
+
+# ຮູບຂ່າວຖືກເກັບໃນໂຟລເດີ news-images ແລະ ຖືກຍ່ອໃຫ້ນ້ອຍລົງອັດຕະໂນມັດ
+media_folder: news-images
+public_folder: news-images
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1200
+          height: 1200
+
+collections:
+  - name: site
+    label: ເວັບໄຊ
+    files:
+      - name: news
+        label: ຂ່າວ ແລະ ກິດຈະກຳ
+        file: news.json
+        format: json
+        fields:
+          - label: ລາຍການຂ່າວ (ກົດ + ເພື່ອເພີ່ມຂ່າວໃໝ່)
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} · {{fields.title_lo}}"
+            fields:
+              - { label: ວັນທີ (Date), name: date, widget: datetime, type: date, format: "YYYY-MM-DD", required: false }
+              - { label: ປະເພດ ພາສາລາວ (ເຊັ່ນ ກິດຈະກຳ), name: tag_lo, widget: string, required: false }
+              - { label: Category in English (e.g. Activity), name: tag_en, widget: string, required: false }
+              - { label: ຫົວຂໍ້ ພາສາລາວ, name: title_lo, widget: string }
+              - { label: Title in English, name: title_en, widget: string, required: false }
+              - { label: ເນື້ອໃນຂ່າວ ພາສາລາວ, name: text_lo, widget: text }
+              - { label: News text in English, name: text_en, widget: text, required: false }
+              - { label: ຮູບປະກອບ (ບໍ່ບັງຄັບ), name: image, widget: image, required: false }
+              - { label: ລິ້ງ (ບໍ່ບັງຄັບ ເຊັ່ນ ໂພສ Facebook), name: link, widget: string, required: false }
+              - { label: ຂໍ້ຄວາມປຸ່ມລິ້ງ ພາສາລາວ (ເວັ້ນວ່າງ = ເບິ່ງ →), name: link_text_lo, widget: string, required: false }
+              - { label: Link button text in English (blank = Open →), name: link_text_en, widget: string, required: false }
+              - { label: ຂ່າວຕົວຢ່າງ (ເປີດ = ສະແດງປ້າຍ “ຕົວຢ່າງ”), name: sample, widget: boolean, default: false, required: false }

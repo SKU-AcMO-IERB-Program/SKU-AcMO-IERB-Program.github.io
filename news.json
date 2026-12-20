@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "date": "",
+      "tag_lo": "ໂຄງການຈົບຊັ້ນ",
+      "tag_en": "Final project",
+      "title_lo": "ເປີດໃຫ້ນັກສຶກສາເລືອກທີ່ປຶກສາ",
+      "title_en": "Advisor selection is open to students",
+      "text_lo": "ເບິ່ງຂໍ້ມູນ ແລະ ຮູບອາຈານ ແລ້ວຈັດອັນດັບທີ່ປຶກສາຫຼັກ 3 ອັນດັບ ແລະ ທີ່ປຶກສາຮ່ວມ 2 ອັນດັບ.",
+      "text_en": "See advisor profiles and photos, then rank 3 main-advisor and 2 co-advisor choices.",
+      "link": "#advisors",
+      "link_text_lo": "",
+      "link_text_en": "",
+      "image": "",
+      "sample": true
+    },
+    {
+      "date": "",
+      "tag_lo": "ການຮຽນ",
+      "tag_en": "Study",
+      "title_lo": "ແຜນສຶກສາດູງານ ແລະ ຝຶກງານ",
+      "title_en": "Study visit and internship plan",
+      "text_lo": "ຫ້ອງການຄຸ້ມຄອງວິຊາການຈະປະກາດແຜນ ແລະ ເອກະສານທີ່ຕ້ອງກຽມ ຢູ່ບ່ອນນີ້.",
+      "text_en": "The Academic Management Office will post the plan and the documents to prepare here.",
+      "link": "",
+      "link_text_lo": "",
+      "link_text_en": "",
+      "image": "",
+      "sample": true
+    },
+    {
+      "date": "",
+      "tag_lo": "ກິດຈະກຳ",
+      "tag_en": "Activity",
+      "title_lo": "ກິດຈະກຳນອກຫຼັກສູດ",
+      "title_en": "Extracurricular activities",
+      "text_lo": "ປະກາດກິດຈະກຳ, ວັນທີ ແລະ ວິທີລົງທະບຽນ ຢູ່ບ່ອນນີ້.",
+      "text_en": "Activities, dates and how to sign up will be posted here.",
+      "link": "",
+      "link_text_lo": "",
+      "link_text_en": "",
+      "image": "",
+      "sample": true
+    },
+    {
+      "date": "2026-12-16",
+      "tag_lo": "ກອງປະຊຸມ",
+      "tag_en": "Meeting",
+      "title_lo": "ກອງປະຊຸມໂອ້ລົມ, ລາຍງານ ແລະ ຕິດຕາມການຮຽນ-ການສອນ ພາກຮຽນທີ 1 ສົກຮຽນ 2026-2027",
+      "title_en": "Semester 1 meeting to review teaching and learning, 2026-2027",
+      "text_lo": "ວັນທີ 16 ທັນວາ 2026 ພະແນກຄຸ້ມຄອງຫຼັກສູດ ຈັດກອງປະຊຸມກັບນັກສຶກສາຫຼັກສູດນານາຊາດ ຊັ້ນປີ 2, 3 ແລະ 4 ລວມ 49 ຄົນ (ຍິງ 34 ຄົນ) ແລະ ຄູ-ອາຈານ 5 ທ່ານ ໂດຍມີ ທ່ານ ອາຈານ ໄຊຍະພອນ ພິມມະສອນ ຫົວໜ້າຫ້ອງການຄຸ້ມຄອງວິຊາການ ເປັນປະທານ. ຕົວແທນນັກສຶກສາລາຍງານບັນຫາໃນການຮຽນ ແລະ ສະເໜີແນວທາງແກ້ໄຂ. ທ່ານປະທານໃຫ້ທິດຊີ້ນຳກ່ຽວກັບພາບລວມ ແລະ ຄຸນຄ່າຂອງຫຼັກສູດ, ວິທີການຮຽນຮູ້ໃນຍຸກໃໝ່ ແລະ ການນຳຄວາມຮູ້ໄປນຳໃຊ້ໃນອາຊີບອະນາຄົດ.",
+      "text_en": "On 16 December 2026 the curriculum management unit held a meeting with 49 International Program students from years 2, 3 and 4 (34 female) and 5 lecturers, chaired by the Head of the Academic Management Office. Student representatives reported learning problems and proposed solutions. The chair gave guidance on the value of the curriculum, learning methods for the new era, and applying knowledge in future careers.",
+      "link": "",
+      "link_text_lo": "",
+      "link_text_en": "",
+      "image": ""
+    }
+  ]
+}

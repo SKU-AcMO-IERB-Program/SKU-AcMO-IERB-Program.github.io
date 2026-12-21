@@ -30,6 +30,18 @@ collections:
         file: news.json
         format: json
         fields:
+          - label: ປະກາດດ່ວນ (ແຖບສີເຫຼືອງເທິງສຸດຂອງເວັບ ບໍ່ຢາກສະແດງໃຫ້ປິດ “ສະແດງ”)
+            name: notice
+            widget: object
+            required: false
+            collapsed: false
+            fields:
+              - { label: ສະແດງປະກາດ, name: active, widget: boolean, default: true, required: false }
+              - { label: ຂໍ້ຄວາມ ພາສາລາວ, name: text_lo, widget: string, required: false }
+              - { label: Text in English, name: text_en, widget: string, required: false }
+              - { label: ລິ້ງ (ບໍ່ບັງຄັບ), name: link, widget: string, required: false }
+              - { label: ຂໍ້ຄວາມປຸ່ມລິ້ງ ພາສາລາວ, name: link_text_lo, widget: string, required: false }
+              - { label: Link text in English, name: link_text_en, widget: string, required: false }
           - label: ລາຍການຂ່າວ (ກົດ + ເພື່ອເພີ່ມຂ່າວໃໝ່)
             name: items
             widget: list

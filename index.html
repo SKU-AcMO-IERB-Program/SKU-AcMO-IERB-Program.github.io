@@ -31,6 +31,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 
+<div id="noticeBar" class="notice" role="region" hidden>
+<style>
+.notice{background:#fff1c2;color:#3d2c00;border-bottom:3px solid #d99a00;font-size:15px}
+.notice[hidden]{display:none}
+.notice .nw{max-width:1100px;margin:0 auto;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice strong{background:#b45309;color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;white-space:nowrap}
+.notice span{flex:1 1 220px}
+.notice a{color:#7a3300;font-weight:700;text-decoration:underline}
+.notice .nx{margin-left:auto;border:0;background:transparent;color:#3d2c00;font-size:24px;line-height:1;width:36px;height:36px;border-radius:50%;cursor:pointer}
+.notice .nx:hover{background:rgba(61,44,0,.12)}
+.notice .nx:focus-visible,.notice a:focus-visible{outline:3px solid #7a3300;outline-offset:2px}
+</style>
+</div>
+
 <header class="hd1">
 <style>
 .hd1{background:linear-gradient(100deg,var(--hd2),var(--hd) 55%,#12803f);color:#fff}
@@ -1010,10 +1024,53 @@ addEventListener(&quot;message&quot;,function(e){var d=e.data;if(!d||(d.siteLang
 <div class="wrap">
   <h2 data-t="newsH"></h2>
   <p class="lead" data-t="newsNote"></p>
+  <div class="nyears" id="newsYears" hidden></div>
   <div class="ngrid" id="newsGrid"></div>
   <button type="button" class="chip" id="newsMore" hidden></button>
 </div>
 </section>
+
+<section id="album" class="sec" hidden>
+<style>
+#album[hidden]{display:none}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.acard{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;color:inherit;font:inherit}
+.acard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 60%;border-radius:8px;background:var(--line);display:block}
+.acard b{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acard small{color:var(--muted);font-size:12.5px}
+.acard:hover{border-color:var(--accent)}
+.acard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#albMore{display:block;margin:18px auto 0}
+#albMore[hidden]{display:none}
+.nyears{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nyears[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;padding:56px 8px 8px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px}
+.lb figcaption{font-size:14px;text-align:center;line-height:1.5}
+.lb button{position:absolute;background:rgba(40,40,40,.85);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:999px;width:46px;height:46px;font-size:28px;line-height:1;cursor:pointer}
+.lb button[hidden]{display:none}
+.lb .lbx{top:8px;right:8px}
+.lb .lbp{left:8px;top:50%;transform:translateY(-50%)}
+.lb .lbn{right:8px;top:50%;transform:translateY(-50%)}
+.lb button:hover{background:rgba(255,255,255,.32)}
+.lb button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<div class="wrap">
+  <h2 data-t="albH"></h2>
+  <p class="lead" data-t="albNote"></p>
+  <div class="agrid" id="albGrid"></div>
+  <button type="button" class="chip" id="albMore" hidden></button>
+</div>
+</section>
+
+<div id="lb" class="lb" role="dialog" aria-modal="true" hidden>
+  <button type="button" class="lbx" id="lbClose" data-lb="close">&times;</button>
+  <button type="button" class="lbp" id="lbPrev" data-lb="prev">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lbn" id="lbNext" data-lb="next">&#8250;</button>
+</div>
 
 <section id="contact" class="sec band">
 <style>
@@ -1119,7 +1176,7 @@ facAll:"ທັງໝົດ",gOff:"ອາຈານສອນສັງກັດຫ�
 facNote:"ບັດທີ່ມີປ້າຍ “ຕົວຢ່າງ” ເປັນຂໍ້ມູນຈຳລອງ ຈະແທນດ້ວຍຂໍ້ມູນຈິງຈາກແບບຟອມອາຈານ. ຊື່ ແລະ ຕຳແໜ່ງຂອງບັດທີ່ບໍ່ມີປ້າຍ ກະລຸນາກວດກ່ອນເຜີຍແພ່.",
 sample:"ຕົວຢ່າງ",noMatch:"ບໍ່ມີອາຈານໃນວິຊານີ້",
 advH:"ເລືອກທີ່ປຶກສາ ໂຄງການຈົບຊັ້ນ",advLead:"ນັກສຶກສາເບິ່ງຂໍ້ມູນອາຈານ, ກັ່ນຕອງຕາມຂົງເຂດ ແລ້ວຈັດອັນດັບທີ່ປຶກສາຫຼັກ 3 ອັນດັບ ແລະ ທີ່ປຶກສາຮ່ວມ 2 ອັນດັບ. ໃນໜ້ານີ້ໃຊ້ຂໍ້ມູນຕົວຢ່າງ.",
-newsH:"ຂ່າວ ແລະ ກິດຈະກຳ",newsNote:"ຂ່າວສານ ແລະ ກິດຈະກຳຫຼ້າສຸດຂອງຫຼັກສູດນານາຊາດ.",newsEmpty:"ຍັງບໍ່ມີຂ່າວ",newsMore:"ເບິ່ງຂ່າວທັງໝົດ",newsLess:"ເບິ່ງໜ້ອຍລົງ",
+newsH:"ຂ່າວ ແລະ ກິດຈະກຳ",newsNote:"ຂ່າວສານ ແລະ ກິດຈະກຳຫຼ້າສຸດຂອງຫຼັກສູດນານາຊາດ.",newsEmpty:"ຍັງບໍ່ມີຂ່າວ",newsMore:"ເບິ່ງຂ່າວທັງໝົດ",newsLess:"ເບິ່ງໜ້ອຍລົງ",albH:"ອະລະບັ້ມຮູບ",albNote:"ຮູບຈາກກິດຈະກຳຕ່າງໆ. ກົດທີ່ອະລະບັ້ມເພື່ອເບິ່ງທຸກຮູບ.",albPhotos:"ຮູບ",albMore:"ເບິ່ງອະລະບັ້ມທັງໝົດ",yrAll:"ທັງໝົດ",yrLbl:"ເລືອກປີ",lbClose:"ປິດ",lbPrev:"ຮູບກ່ອນໜ້າ",lbNext:"ຮູບຖັດໄປ",nAlb:"ອະລະບັ້ມຮູບ",ntcLbl:"ປະກາດດ່ວນ",ntcClose:"ປິດປະກາດ",
 more:"ເບິ່ງ →",
 conH:"ຕິດຕໍ່",conOffice:"ຫ້ອງການຄຸ້ມຄອງວິຊາການ · ຫຼັກສູດນານາຊາດ",conUni:"ມະຫາວິທະຍາໄລ ສະຫວັນນະເຂດ, ແຂວງສະຫວັນນະເຂດ, ສປປ ລາວ",conEmail:"ອີເມວ",conTel:"ໂທລະສັບ",copy:"ຄັດລອກອີເມວ",copied:"ຄັດລອກແລ້ວ",
 foot:"ໜ້ານີ້ເປັນຮ່າງຕົວຢ່າງ ຍັງບໍ່ແມ່ນເວັບໄຊ້ທາງການຂອງມະຫາວິທະຍາໄລ."
@@ -1200,7 +1257,7 @@ facAll:"All",gOff:"Teaching staff of the Academic Management Office",gOffD:"Prog
 facNote:"Cards tagged “Sample” are placeholders to be replaced with real data from the advisor form. Please check names and titles on untagged cards before publishing.",
 sample:"Sample",noMatch:"No staff listed for this course",
 advH:"Final-project advisor selection",advLead:"Students browse advisor profiles, filter by field, then rank 3 main-advisor and 2 co-advisor choices. This page uses sample data.",
-newsH:"News and activities",newsNote:"Latest news and activities of the International Program.",newsEmpty:"No news yet",newsMore:"Show all news",newsLess:"Show fewer",
+newsH:"News and activities",newsNote:"Latest news and activities of the International Program.",newsEmpty:"No news yet",newsMore:"Show all news",newsLess:"Show fewer",albH:"Photo albums",albNote:"Photos from our activities. Tap an album to view all its photos.",albPhotos:"photos",albMore:"Show all albums",yrAll:"All",yrLbl:"Choose year",lbClose:"Close",lbPrev:"Previous photo",lbNext:"Next photo",nAlb:"Albums",ntcLbl:"Urgent notice",ntcClose:"Dismiss notice",
 more:"Open →",
 conH:"Contact",conOffice:"Academic Management Office · International Program",conUni:"Savannakhet University, Savannakhet Province, Lao PDR",conEmail:"E-mail",conTel:"Telephone",copy:"Copy e-mail",copied:"Copied",
 foot:"This is a draft sample, not the university's official website."
@@ -1256,7 +1313,7 @@ var STAFF=[
 {n:{lo:"ອາຈານ ຕົວຢ່າງ 26",en:"Lecturer (sample) 26"},role:{lo:"ອາຈານສອນ · ໂຄງການຈົບຊັ້ນ",en:"Lecturer · final project"},teach:["fp"],photo:true,sample:true,ini:"26",grp:"off",h:95}
 ];
 var NEWS=/*NEWS_START*/[{"date": "", "tag_lo": "ໂຄງການຈົບຊັ້ນ", "tag_en": "Final project", "title_lo": "ເປີດໃຫ້ນັກສຶກສາເລືອກທີ່ປຶກສາ", "title_en": "Advisor selection is open to students", "text_lo": "ເບິ່ງຂໍ້ມູນ ແລະ ຮູບອາຈານ ແລ້ວຈັດອັນດັບທີ່ປຶກສາຫຼັກ 3 ອັນດັບ ແລະ ທີ່ປຶກສາຮ່ວມ 2 ອັນດັບ.", "text_en": "See advisor profiles and photos, then rank 3 main-advisor and 2 co-advisor choices.", "link": "#advisors", "link_text_lo": "", "link_text_en": "", "image": "", "sample": true}, {"date": "", "tag_lo": "ການຮຽນ", "tag_en": "Study", "title_lo": "ແຜນສຶກສາດູງານ ແລະ ຝຶກງານ", "title_en": "Study visit and internship plan", "text_lo": "ຫ້ອງການຄຸ້ມຄອງວິຊາການຈະປະກາດແຜນ ແລະ ເອກະສານທີ່ຕ້ອງກຽມ ຢູ່ບ່ອນນີ້.", "text_en": "The Academic Management Office will post the plan and the documents to prepare here.", "link": "", "link_text_lo": "", "link_text_en": "", "image": "", "sample": true}, {"date": "", "tag_lo": "ກິດຈະກຳ", "tag_en": "Activity", "title_lo": "ກິດຈະກຳນອກຫຼັກສູດ", "title_en": "Extracurricular activities", "text_lo": "ປະກາດກິດຈະກຳ, ວັນທີ ແລະ ວິທີລົງທະບຽນ ຢູ່ບ່ອນນີ້.", "text_en": "Activities, dates and how to sign up will be posted here.", "link": "", "link_text_lo": "", "link_text_en": "", "image": "", "sample": true}, {"date": "2026-12-16", "tag_lo": "ກອງປະຊຸມ", "tag_en": "Meeting", "title_lo": "ກອງປະຊຸມໂອ້ລົມ, ລາຍງານ ແລະ ຕິດຕາມການຮຽນ-ການສອນ ພາກຮຽນທີ 1 ສົກຮຽນ 2026-2027", "title_en": "Semester 1 meeting to review teaching and learning, 2026-2027", "text_lo": "ວັນທີ 16 ທັນວາ 2026 ພະແນກຄຸ້ມຄອງຫຼັກສູດ ຈັດກອງປະຊຸມກັບນັກສຶກສາຫຼັກສູດນານາຊາດ ຊັ້ນປີ 2, 3 ແລະ 4 ລວມ 49 ຄົນ (ຍິງ 34 ຄົນ) ແລະ ຄູ-ອາຈານ 5 ທ່ານ ໂດຍມີ ທ່ານ ອາຈານ ໄຊຍະພອນ ພິມມະສອນ ຫົວໜ້າຫ້ອງການຄຸ້ມຄອງວິຊາການ ເປັນປະທານ. ຕົວແທນນັກສຶກສາລາຍງານບັນຫາໃນການຮຽນ ແລະ ສະເໜີແນວທາງແກ້ໄຂ. ທ່ານປະທານໃຫ້ທິດຊີ້ນຳກ່ຽວກັບພາບລວມ ແລະ ຄຸນຄ່າຂອງຫຼັກສູດ, ວິທີການຮຽນຮູ້ໃນຍຸກໃໝ່ ແລະ ການນຳຄວາມຮູ້ໄປນຳໃຊ້ໃນອາຊີບອະນາຄົດ.", "text_en": "On 16 December 2026 the curriculum management unit held a meeting with 49 International Program students from years 2, 3 and 4 (34 female) and 5 lecturers, chaired by the Head of the Academic Management Office. Student representatives reported learning problems and proposed solutions. The chair gave guidance on the value of the curriculum, learning methods for the new era, and applying knowledge in future careers.", "link": "", "link_text_lo": "", "link_text_en": "", "image": "meeting-2026-12-16-group.webp", "images": ["meeting-2026-12-16-room.webp", "meeting-2026-12-16-chair.webp"]}]/*NEWS_END*/;
-var st={fac:"",cat:"",q:"",sem:1};
+var st={fac:"",cat:"",q:"",sem:1,newsYear:"",albAll:false,hasAlb:false};
 
 /* ---------- placeholder portrait ---------- */
 function sil(h){var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="hsl('+h+',38%,82%)"/><circle cx="32" cy="25" r="11" fill="hsl('+h+',30%,46%)"/><path d="M10 64c0-14 10-22 22-22s22 8 22 22z" fill="hsl('+h+',30%,46%)"/></svg>';return "data:image/svg+xml;utf8,"+encodeURIComponent(s)}
@@ -1383,24 +1440,79 @@ function sortedNews(){
   a.sort(function(x,y){var dx=x.n.date||"",dy=y.n.date||"";if(dx&&dy&&dx!==dy)return dx<dy?1:-1;if(dx&&!dy)return -1;if(!dx&&dy)return 1;return x.i-y.i});
   return a.map(function(o){return o.n});
 }
-function gal(n){
-  var L=Array.isArray(n.images)?n.images:[],h="";
-  L.forEach(function(u){var g=safeUrl(u);if(g)h+='<a href="'+esc(g)+'" target="_blank" rel="noopener"><img src="'+esc(g)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>'});
+function gal(n,ai){
+  var L=Array.isArray(n.images)?n.images:[],h="",k=safeUrl(n.image)?1:0;
+  L.forEach(function(u){var g=safeUrl(u);if(g){h+='<a href="'+esc(g)+'" target="_blank" rel="noopener"'+(ai>=0?' data-lo="'+ai+','+k+'"':"")+'><img src="'+esc(g)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>';k++}});
   return h?'<div class="ngal">'+h+'</div>':""
 }
+var ALB=[],ALB_LIM=8,lbS={a:0,p:0,ret:null};
+function photosOf(n){var r=[],g=safeUrl(n.image);if(g)r.push(g);(Array.isArray(n.images)?n.images:[]).forEach(function(u){g=safeUrl(u);if(g)r.push(g)});return r}
+function buildAlb(all){ALB=[];all.forEach(function(n){var p=photosOf(n);if(p.length)ALB.push({n:n,p:p})})}
+function albIdx(n){for(var i=0;i<ALB.length;i++)if(ALB[i].n===n)return i;return -1}
+function newsYears(all){var ys=[];all.forEach(function(n){var m=/^(\d{4})/.exec(String(n.date||""));if(m&&ys.indexOf(m[1])<0)ys.push(m[1])});ys.sort().reverse();return ys}
+function renderYears(all){
+  var box=$("newsYears"),ys=newsYears(all);
+  if(!st.newsAll||ys.length<2){box.hidden=true;box.innerHTML="";return}
+  box.setAttribute("role","group");box.setAttribute("aria-label",t("yrLbl"));
+  var h='<button type="button" class="chip" data-y="" aria-pressed="'+(st.newsYear==="")+'">'+esc(t("yrAll"))+'</button>';
+  ys.forEach(function(y){h+='<button type="button" class="chip" data-y="'+y+'" aria-pressed="'+(st.newsYear===y)+'">'+y+'</button>'});
+  box.innerHTML=h;box.hidden=false;
+}
+function renderAlbum(){
+  var sec=$("album"),box=$("albGrid"),mb=$("albMore"),has=ALB.length>0;
+  if(has!==st.hasAlb){st.hasAlb=has;renderMenu()}
+  if(!has){sec.hidden=true;box.innerHTML="";return}
+  sec.hidden=false;
+  var list=st.albAll?ALB:ALB.slice(0,ALB_LIM);
+  box.innerHTML=list.map(function(a,i){
+    var ti=nv(a.n,"title"),d=nDate(a.n.date),c=a.p.length+" "+t("albPhotos");
+    return '<button type="button" class="acard" data-lo="'+i+',0" aria-label="'+esc(ti+" — "+c)+'"><img src="'+esc(a.p[0])+'" alt="" loading="lazy"><b>'+esc(ti)+'</b><small>'+(d?esc(d)+" · ":"")+esc(c)+'</small></button>'}).join("");
+  mb.hidden=ALB.length<=ALB_LIM;
+  mb.textContent=st.albAll?t("newsLess"):t("albMore")+" ("+ALB.length+")";
+}
+function lbShow(){
+  var a=ALB[lbS.a];if(!a)return;var n=a.p.length;lbS.p=(lbS.p%n+n)%n;
+  var ti=nv(a.n,"title"),lb=$("lb");
+  lb.setAttribute("aria-label",ti);
+  $("lbImg").src=a.p[lbS.p];
+  $("lbCap").textContent=ti+" ("+(lbS.p+1)+"/"+n+")";
+  $("lbClose").setAttribute("aria-label",t("lbClose"));$("lbPrev").setAttribute("aria-label",t("lbPrev"));$("lbNext").setAttribute("aria-label",t("lbNext"));
+  $("lbPrev").hidden=$("lbNext").hidden=n<2;
+}
+function lbOpen(ai,pi,from){
+  if(!ALB[ai])return;lbS.a=ai;lbS.p=pi;lbS.ret=from||document.activeElement;
+  $("lb").hidden=false;document.body.style.overflow="hidden";lbShow();$("lbClose").focus();
+}
+function lbClose(){
+  $("lb").hidden=true;$("lbImg").removeAttribute("src");document.body.style.overflow="";
+  if(lbS.ret&&lbS.ret.focus){try{lbS.ret.focus()}catch(e){}}
+}
+var NOTICE=null;
+function renderNotice(){
+  var el=$("noticeBar"),n=NOTICE,tx=n&&n.active!==false?nv(n,"text"):"";
+  if(!tx){el.hidden=true;el.innerHTML="";return}
+  var key=(n.text_lo||"")+"|"+(n.text_en||"");
+  try{if(sessionStorage.getItem("ntcX")===key){el.hidden=true;el.innerHTML="";return}}catch(e){}
+  var href=safeUrl(n.link),lt=nv(n,"link_text")||t("more");
+  el.dataset.k=key;el.setAttribute("aria-label",t("ntcLbl"));
+  el.innerHTML='<div class="nw"><strong>'+esc(t("ntcLbl"))+'</strong><span>'+esc(tx)+'</span>'+(href?'<a href="'+esc(href)+'"'+(/^https?:/i.test(href)?' target="_blank" rel="noopener"':'')+'>'+esc(lt)+'</a>':"")+'<button type="button" class="nx" aria-label="'+esc(t("ntcClose"))+'">&times;</button></div>';
+  el.hidden=false;
+}
 function renderNews(){
-  var all=sortedNews(),box=$("newsGrid"),mb=$("newsMore");
-  if(!all.length){box.innerHTML='<p class="fn">'+esc(t("newsEmpty"))+'</p>';mb.hidden=true;return}
-  var list=st.newsAll?all:all.slice(0,NEWS_LIM);
+  var all=sortedNews(),box=$("newsGrid"),mb=$("newsMore");buildAlb(all);
+  if(!all.length){box.innerHTML='<p class="fn">'+esc(t("newsEmpty"))+'</p>';mb.hidden=true;renderYears(all);renderAlbum();return}
+  var ys=newsYears(all);if(ys.indexOf(st.newsYear)<0)st.newsYear="";
+  var list=st.newsAll?(st.newsYear?all.filter(function(n){return String(n.date||"").slice(0,4)===st.newsYear}):all):all.slice(0,NEWS_LIM);
   box.innerHTML=list.map(function(n){
-    var img=safeUrl(n.image),href=safeUrl(n.link),ext=/^https?:/i.test(href),tag=nv(n,"tag"),d=nDate(n.date),lt=nv(n,"link_text")||t("more");
-    return '<article class="news">'+(img?'<a class="nimga" href="'+esc(img)+'" target="_blank" rel="noopener"><img class="nimg" src="'+esc(img)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':"")+gal(n)+'<div class="meta">'+(tag?'<span class="tag">'+esc(tag)+'</span>':"")+(d?'<time>'+esc(d)+'</time>':"")+(n.sample?'<span>'+esc(t("sample"))+'</span>':"")+'</div><h3>'+esc(nv(n,"title"))+'</h3><p>'+esc(nv(n,"text"))+'</p>'+(href?'<a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':"")+'>'+esc(lt)+'</a>':"")+'</article>';
+    var ai=albIdx(n),img=safeUrl(n.image),href=safeUrl(n.link),ext=/^https?:/i.test(href),tag=nv(n,"tag"),d=nDate(n.date),lt=nv(n,"link_text")||t("more");
+    return '<article class="news">'+(img?'<a class="nimga" href="'+esc(img)+'" target="_blank" rel="noopener"'+(ai>=0?' data-lo="'+ai+',0"':"")+'><img class="nimg" src="'+esc(img)+'" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>':"")+gal(n,ai)+'<div class="meta">'+(tag?'<span class="tag">'+esc(tag)+'</span>':"")+(d?'<time>'+esc(d)+'</time>':"")+(n.sample?'<span>'+esc(t("sample"))+'</span>':"")+'</div><h3>'+esc(nv(n,"title"))+'</h3><p>'+esc(nv(n,"text"))+'</p>'+(href?'<a href="'+esc(href)+'"'+(ext?' target="_blank" rel="noopener"':"")+'>'+esc(lt)+'</a>':"")+'</article>';
   }).join("");
   mb.hidden=all.length<=NEWS_LIM;
   mb.textContent=st.newsAll?t("newsLess"):t("newsMore")+" ("+all.length+")";
+  renderYears(all);renderAlbum();
 }
 function loadNews(){
-  try{fetch("news.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){var L=Array.isArray(a)?a:(a&&Array.isArray(a.items)?a.items:null);if(L){NEWS=L;renderNews()}}).catch(function(e){try{console.warn("news.json not loaded, using built-in news:",e)}catch(x){}})}catch(e){}
+  try{fetch("news.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){var L=Array.isArray(a)?a:(a&&Array.isArray(a.items)?a.items:null);if(a&&!Array.isArray(a)&&typeof a.notice==="object"){NOTICE=a.notice;renderNotice()}if(L){NEWS=L;renderNews()}}).catch(function(e){try{console.warn("news.json not loaded, using built-in news:",e)}catch(x){}})}catch(e){}
 }
 
 function renderMenu(){
@@ -1417,7 +1529,8 @@ function renderMenu(){
    {h:"#g-inv",k:"nFacInv"},
    {h:"#advisors",k:"nAdv",gs:1},
    {h:"#news",k:"nNews"},
-   {h:"#contact",k:"nCon"}]);
+   ].concat(st.hasAlb?[{h:"#album",k:"nAlb"}]:[]).concat([
+   {h:"#contact",k:"nCon"}]));
   $("menu").innerHTML=items.map(function(m){
     return '<li'+(m.gs?' class="gs"':'')+'><a href="'+m.h+'"'+(m.home?' data-home':'')+(m.c?' data-c="'+m.c+'"':'')+'>'+(m.i||"")+'<span>'+esc(m.l||t(m.k))+'</span></a></li>';
   }).join("");
@@ -1444,11 +1557,17 @@ function closeMenus(except){
   document.addEventListener("click",function(e){if(!e.target.closest("#mainNav"))closeMenus()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.querySelector("#menu li.open>button");closeMenus();if(o)o.focus()}});
 })();
-function renderAll(){applyStatic();renderMenu();renderFacts();renderChain();renderPlos();renderStruct();renderSemTabs();renderInfo();renderCat();renderCourses();renderFacChips();renderFac();renderNews()}
+function renderAll(){applyStatic();renderMenu();renderFacts();renderChain();renderPlos();renderStruct();renderSemTabs();renderInfo();renderCat();renderCourses();renderFacChips();renderFac();renderNews();renderNotice()}
 
 function flash(el){if(!el)return;el.classList.add("hit");setTimeout(function(){el.classList.remove("hit")},1800)}
 document.addEventListener("click",function(e){
-  if(e.target.closest("#newsMore")){st.newsAll=!st.newsAll;renderNews();return}
+  var lo=e.target.closest("[data-lo]");if(lo){e.preventDefault();var pp=lo.dataset.lo.split(",");lbOpen(parseInt(pp[0],10),parseInt(pp[1],10),lo);return}
+  var lbb=e.target.closest("[data-lb]");if(lbb){var w=lbb.dataset.lb;if(w==="close")lbClose();else{lbS.p+=w==="next"?1:-1;lbShow()}return}
+  if(e.target.id==="lb"){lbClose();return}
+  if(e.target.closest("#noticeBar .nx")){var nb=$("noticeBar");try{sessionStorage.setItem("ntcX",nb.dataset.k||"")}catch(x){}nb.hidden=true;return}
+  var yb=e.target.closest("#newsYears .chip");if(yb){st.newsYear=yb.dataset.y;renderNews();return}
+  if(e.target.closest("#albMore")){st.albAll=!st.albAll;renderAlbum();return}
+  if(e.target.closest("#newsMore")){st.newsAll=!st.newsAll;if(!st.newsAll)st.newsYear="";renderNews();return}
   var a=e.target.closest("a[data-p]");if(a){e.preventDefault();var el=$("plo-"+a.dataset.p);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});flash(el)}return}
   a=e.target.closest("a[data-k]");if(a){e.preventDefault();openCourse(a.dataset.k);return}
   a=e.target.closest(".plo .cs a[data-c]");if(a){e.preventDefault();var c=$("c-"+a.dataset.c);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});flash(c)}return}
@@ -1469,6 +1588,20 @@ $("copyMail").addEventListener("click",function(){
   try{navigator.clipboard.writeText(v).then(function(){btn.textContent=t("copied");setTimeout(function(){btn.textContent=t("copy")},1600)},function(){})}catch(e){}
 });
 renderAll();
+document.addEventListener("keydown",function(e){
+  var lb=$("lb");if(!lb||lb.hidden)return;
+  if(e.key==="Escape"){e.preventDefault();lbClose()}
+  else if(e.key==="ArrowLeft"){lbS.p--;lbShow()}
+  else if(e.key==="ArrowRight"){lbS.p++;lbShow()}
+  else if(e.key==="Tab"){
+    var f=[$("lbClose"),$("lbPrev"),$("lbNext")].filter(function(b){return !b.hidden}),i=f.indexOf(document.activeElement);
+    e.preventDefault();i=e.shiftKey?(i<=0?f.length-1:i-1):(i+1)%f.length;f[i].focus();
+  }
+});
+(function(){var x0=null,lb=$("lb");
+  lb.addEventListener("touchstart",function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  lb.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&!$("lbPrev").hidden){lbS.p+=dx<0?1:-1;lbShow()}},{passive:true});
+})();
 loadNews();
 </script>
 </body>

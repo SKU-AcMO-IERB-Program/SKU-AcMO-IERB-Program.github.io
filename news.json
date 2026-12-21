@@ -1,4 +1,12 @@
 {
+  "notice": {
+    "active": false,
+    "text_lo": "",
+    "text_en": "",
+    "link": "",
+    "link_text_lo": "",
+    "link_text_en": ""
+  },
   "items": [
     {
       "date": "",
